@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>شاي ترحال — كأس العالم 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ── Shay Terhal exact brand palette ── */
+  --sage:#8C9E89;          /* their exact linktree bg */
+  --sage-dark:#6B7E68;     /* darker sage for depth */
+  --sage-light:#A8BAA5;    /* lighter sage highlight */
+  --sage-pale:#C8D5C6;     /* very light sage */
+  --bg:#7A8E77;            /* main background */
+  --bg2:#6B7E68;           /* section bg */
+  --surface:rgba(255,255,255,0.12);
+  --surface2:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.18);
+  --border2:rgba(255,255,255,0.10);
+  --white:#FFFFFF;
+  --cream:#F5F0E8;
+  --text:#FFFFFF;
+  --text2:rgba(255,255,255,0.85);
+  --text3:rgba(255,255,255,0.60);
+  --text4:rgba(255,255,255,0.40);
+  --dark:#2C352B;          /* deep forest for contrast */
+  --amber:#C17F24;         /* warm tea amber */
+  --amber2:#E09A35;
+  --gold:#D4A853;
+  --wa:#25D366;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  max-width:430px;margin:0 auto;
+  min-height:100vh;overflow-x:hidden;
+  direction:rtl;
+}
+/* Subtle noise/grain on bg */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+body > *{position:relative;z-index:1;}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+.toast{
+  position:fixed;bottom:96px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:var(--dark);color:var(--cream);
+  padding:9px 20px;border-radius:20px;
+  font-size:12px;font-weight:700;opacity:0;
+  transition:all .3s;z-index:200;white-space:nowrap;pointer-events:none;
+  border:1px solid rgba(255,255,255,.2);
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── STATUS BAR ── */
+.status-bar{
+  height:44px;background:rgba(0,0,0,.1);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.s-time{font-size:15px;font-weight:700;color:var(--text);}
+.s-right{display:flex;align-items:center;gap:6px;}
+.s-dot{width:6px;height:6px;border-radius:50%;background:var(--amber2);animation:pulse 1.5s ease infinite;}
+.s-open{font-size:10px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.5px;}
+
+/* ── NAV ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:60px;
+  background:rgba(0,0,0,.08);
+  border-bottom:1px solid rgba(255,255,255,.1);
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(20px);
+}
+.nav-brand{}
+.brand-ar{
+  font-family:'Amiri',serif;
+  font-size:22px;font-weight:700;
+  color:var(--white);letter-spacing:1px;line-height:1.1;
+}
+.brand-en{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:2px;margin-top:1px;}
+.nav-pill{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;padding:5px 12px;
+  font-family:'Cairo';font-size:10px;font-weight:700;color:var(--white);
+}
+
+/* ── HERO ── */
+.hero{
+  padding:28px 20px 24px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(0,0,0,.15) 0%,transparent 100%);
+}
+/* Floating circle — like their logo */
+.hero-circle{
+  position:absolute;top:-40px;left:-40px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-circle2{
+  position:absolute;bottom:-60px;right:-30px;
+  width:240px;height:240px;
+  background:radial-gradient(circle,rgba(0,0,0,.08) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+}
+
+.hero-logo-area{
+  display:flex;flex-direction:column;align-items:center;
+  margin-bottom:24px;position:relative;z-index:1;
+}
+.hero-logo-circle{
+  width:72px;height:72px;
+  background:var(--sage-dark);
+  border:2px solid rgba(255,255,255,.3);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;margin-bottom:12px;
+  box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+.hero-name{
+  font-family:'Amiri',serif;
+  font-size:32px;font-weight:700;
+  color:var(--white);letter-spacing:2px;
+  margin-bottom:6px;text-align:center;
+}
+.hero-tagline{
+  font-family:'Amiri',serif;
+  font-size:16px;color:rgba(255,255,255,.75);
+  text-align:center;letter-spacing:1px;
+  font-style:italic;
+}
+
+/* MATCH CARD IN HERO */
+.hero-match{
+  background:rgba(0,0,0,.2);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:18px;overflow:hidden;
+  position:relative;z-index:1;
+  margin-bottom:14px;
+}
+.hm-top{
+  padding:10px 16px 7px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.hm-stage{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.6);}
+.hm-live{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:700;color:var(--amber2);letter-spacing:1px;}
+.hm-dot{width:5px;height:5px;border-radius:50%;background:var(--amber2);animation:pulse 1.5s ease infinite;}
+.hm-teams{display:flex;align-items:center;padding:4px 16px 10px;gap:10px;}
+.hm-team{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.hm-team.home{align-items:flex-end;}
+.hm-team.away{align-items:flex-start;}
+.hm-flag{font-size:30px;line-height:1;}
+.hm-name{font-size:11px;font-weight:700;color:var(--white);text-align:center;}
+.hm-mid{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;}
+.hm-vs{font-size:9px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:2px;}
+.hm-time{font-family:'Cairo';font-size:24px;font-weight:900;color:var(--amber2);line-height:1;}
+.hm-tz{font-size:8px;color:rgba(255,255,255,.4);}
+.hm-date{font-size:10px;color:rgba(255,255,255,.55);text-align:center;padding:0 16px 10px;}
+
+/* COUNTDOWN */
+.cd{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:10px 16px;
+  border-top:1px solid rgba(255,255,255,.1);
+  background:rgba(0,0,0,.12);
+}
+.cd-u{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.cd-bx{
+  background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+}
+.cd-n{font-family:'Cairo';font-size:21px;font-weight:900;color:var(--white);line-height:1;}
+.cd-l{font-size:8px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.cd-sp{font-family:'Cairo';font-size:16px;font-weight:700;color:rgba(255,255,255,.2);margin-bottom:10px;}
+
+/* LAST RESULT */
+.hlast{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;padding:9px 14px;
+  position:relative;z-index:1;
+}
+.hl-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:1px;text-transform:uppercase;flex-shrink:0;}
+.hl-score{flex:1;text-align:center;font-family:'Cairo';font-size:14px;font-weight:700;color:var(--white);letter-spacing:1px;}
+.hl-badge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:5px;flex-shrink:0;background:rgba(255,255,255,.15);color:var(--white);}
+
+/* ── SECTION HEADER ── */
+.sh{display:flex;align-items:center;gap:10px;padding:20px 20px 12px;}
+.sh-t{font-family:'Amiri',serif;font-size:19px;font-weight:700;color:var(--white);}
+.sh-t em{color:var(--amber2);font-style:normal;}
+.sh-line{flex:1;height:1px;background:linear-gradient(270deg,rgba(255,255,255,.3),transparent);}
+
+/* ── TEA DEAL ── */
+.deal{
+  margin:0 20px;
+  background:rgba(0,0,0,.2);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;gap:14px;
+}
+.deal-ico{font-size:30px;flex-shrink:0;animation:float 3s ease infinite;}
+.deal-body{flex:1;}
+.deal-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--amber2);font-weight:700;margin-bottom:2px;}
+.deal-txt{font-family:'Cairo';font-size:13px;color:var(--white);font-weight:700;}
+.deal-sub{font-size:10px;color:var(--text3);margin-top:2px;}
+.deal-amt{
+  background:var(--amber);color:var(--white);
+  font-family:'Cairo';font-size:13px;font-weight:800;
+  border-radius:20px;padding:4px 12px;flex-shrink:0;
+  white-space:nowrap;
+}
+
+/* ── FORM ── */
+.form-card{
+  margin:0 20px;
+  background:rgba(0,0,0,.15);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;overflow:hidden;
+}
+.form-hdr{
+  padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.form-hdr-t{font-family:'Amiri',serif;font-size:17px;font-weight:700;color:var(--white);}
+.form-hdr-n{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--amber);color:var(--white);
+  font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.form-body{padding:16px;}
+
+/* SEAT TYPE */
+.seat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.seat-opt{
+  background:rgba(0,0,0,.15);border:2px solid rgba(255,255,255,.12);
+  border-radius:12px;padding:13px 10px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  cursor:pointer;transition:all .2s;
+}
+.seat-opt.active{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12);}
+.so-icon{font-size:22px;}
+.so-nm{font-family:'Cairo';font-size:13px;font-weight:700;color:var(--text2);}
+.seat-opt.active .so-nm{color:var(--white);}
+.so-ds{font-family:'Cairo';font-size:10px;color:var(--text3);}
+
+.f-row{margin-bottom:14px;}
+.f-row:last-child{margin-bottom:0;}
+.f-lbl{font-family:'Cairo';font-size:11px;font-weight:700;color:var(--text3);display:block;margin-bottom:7px;text-align:right;}
+.f-sel,.f-inp{
+  width:100%;background:rgba(0,0,0,.2);
+  border:1px solid rgba(255,255,255,.15);border-radius:11px;
+  padding:13px 15px;color:var(--white);
+  font-family:'Cairo';font-size:14px;font-weight:500;
+  outline:none;transition:border-color .2s;direction:rtl;text-align:right;
+}
+.f-sel:focus,.f-inp:focus{border-color:rgba(255,255,255,.4);}
+.f-inp::placeholder{color:var(--text4);}
+.f-sel{
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(255,255,255,0.5)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 15px center;
+  padding-left:36px;cursor:pointer;
+}
+.f-sel option{background:#6B7E68;color:var(--white);}
+.f-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+
+/* EXTRAS */
+.extras-list{display:flex;flex-direction:column;gap:8px;}
+.extra-opt{
+  background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.12);
+  border-radius:11px;padding:11px 13px;
+  display:flex;align-items:center;gap:11px;
+  cursor:pointer;transition:all .2s;flex-direction:row-reverse;
+}
+.extra-opt.active{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1);}
+.eo-icon{font-size:18px;flex-shrink:0;}
+.eo-body{flex:1;text-align:right;}
+.eo-nm{font-family:'Cairo';font-size:13px;font-weight:600;color:var(--text2);margin-bottom:1px;}
+.extra-opt.active .eo-nm{color:var(--white);}
+.eo-ds{font-family:'Cairo';font-size:10px;color:var(--text3);}
+.eo-chk{
+  width:18px;height:18px;border-radius:5px;
+  border:2px solid rgba(255,255,255,.2);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;transition:all .2s;
+}
+.extra-opt.active .eo-chk{background:rgba(255,255,255,.9);border-color:transparent;color:var(--dark);}
+
+/* SELECTED MATCH */
+.sel-box{
+  margin:12px 0 0;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:11px;padding:11px 14px;
+  display:flex;align-items:center;gap:10px;flex-direction:row-reverse;
+}
+.sel-box.empty{background:rgba(0,0,0,.1);border-color:rgba(255,255,255,.08);}
+.sel-dot{width:7px;height:7px;border-radius:50%;background:var(--amber2);flex-shrink:0;animation:pulse 1.5s ease infinite;}
+.sel-txt{font-family:'Cairo';font-size:12px;font-weight:600;color:var(--text2);}
+.sel-empty{font-family:'Cairo';font-size:12px;color:var(--text3);}
+
+/* ── MATCH LIST ── */
+.match-list{display:flex;flex-direction:column;gap:8px;padding:0 20px;}
+.match-item{
+  background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:13px 15px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;transition:all .2s;
+  flex-direction:row-reverse;position:relative;overflow:hidden;
+}
+.match-item.sel{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.1);}
+.match-item:active{transform:scale(.98);}
+/* Saudi green right border */
+.match-item.sa{border-right:3px solid #3D8A55;}
+.mc-flags{font-size:20px;display:flex;align-items:center;gap:5px;flex-shrink:0;}
+.mc-vs-sm{font-size:9px;color:var(--text3);font-weight:700;letter-spacing:1px;}
+.mc-info{flex:1;text-align:right;}
+.mc-teams-nm{font-family:'Cairo';font-size:14px;font-weight:700;color:var(--white);margin-bottom:2px;}
+.mc-stage-lbl{font-family:'Cairo';font-size:10px;color:var(--text3);}
+.sa-badge{font-size:9px;font-weight:700;color:#3D8A55;background:rgba(61,138,85,.15);border:1px solid rgba(61,138,85,.3);border-radius:5px;padding:1px 6px;margin-top:2px;display:inline-block;}
+.mc-right{text-align:left;flex-shrink:0;}
+.mc-time-v{font-family:'Cairo';font-size:16px;font-weight:800;color:var(--amber2);}
+.mc-date-v{font-family:'Cairo';font-size:9px;color:var(--text3);margin-top:1px;}
+.mc-chk{
+  position:absolute;top:10px;left:12px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--amber);color:var(--white);
+  font-size:9px;font-weight:700;
+  display:none;align-items:center;justify-content:center;
+}
+.match-item.sel .mc-chk{display:flex;}
+
+/* ── HOW IT WORKS ── */
+.how-card{
+  margin:0 20px;background:rgba(0,0,0,.15);
+  border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;
+}
+.how-ttl{font-family:'Cairo';font-size:12px;font-weight:700;color:var(--text3);margin-bottom:14px;}
+.how-step{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;flex-direction:row-reverse;}
+.how-step:last-child{margin-bottom:0;}
+.hs-n{
+  width:24px;height:24px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  color:var(--white);font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.hs-b{flex:1;text-align:right;}
+.hs-t{font-family:'Cairo';font-size:13px;font-weight:600;color:var(--white);margin-bottom:1px;}
+.hs-d{font-family:'Cairo';font-size:10px;color:var(--text3);}
+
+/* ── VENUE ── */
+.venue-card{
+  margin:0 20px;background:rgba(0,0,0,.15);
+  border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;
+}
+.vr{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;flex-direction:row-reverse;}
+.vr:last-child{margin-bottom:0;}
+.vr-icon{
+  font-size:14px;flex-shrink:0;
+  width:28px;height:28px;
+  background:rgba(0,0,0,.15);border:1px solid rgba(255,255,255,.12);
+  border-radius:7px;display:flex;align-items:center;justify-content:center;
+}
+.vr-b{flex:1;text-align:right;}
+.vr-lbl{font-family:'Cairo';font-size:9px;font-weight:700;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px;}
+.vr-val{font-family:'Cairo';font-size:12px;font-weight:600;color:var(--text2);line-height:1.5;}
+.vr-link{
+  display:inline-flex;align-items:center;gap:3px;
+  margin-top:5px;font-family:'Cairo';
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.7);cursor:pointer;
+}
+
+/* ── CTA ── */
+.cta-zone{
+  padding:18px 20px 42px;
+  background:linear-gradient(0deg,rgba(107,126,104,.95) 60%,transparent);
+  position:sticky;bottom:0;
+}
+.cta-wa{
+  width:100%;background:var(--wa);color:#fff;
+  border:none;border-radius:14px;padding:17px 20px;
+  font-family:'Cairo';font-size:17px;font-weight:800;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 24px rgba(37,211,102,.2);transition:all .2s;
+}
+.cta-wa:active{transform:scale(.98);}
+.cta-hint{text-align:center;font-family:'Cairo';font-size:11px;color:var(--text3);margin-top:7px;}
+
+/* ── FOOTER ── */
+.footer{padding:24px 20px;text-align:center;border-top:1px solid rgba(255,255,255,.1);}
+.footer-name{font-family:'Amiri',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:8px;}
+.footer-txt{font-family:'Cairo';font-size:11px;color:var(--text3);line-height:1.8;}
+.footer-brand{font-family:'Cairo';font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.2);margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <div class="s-time" id="clockTime">12:00</div>
+  <div class="s-right">
+    <div class="s-dot"></div>
+    <div class="s-open">مفتوح الآن</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="brand-ar">شاي ترحال</div>
+    <div class="brand-en">SHAY TERHAL · JEDDAH 🌱</div>
+  </div>
+  <div class="nav-pill">⚽ كأس العالم 2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-circle"></div>
+  <div class="hero-circle2"></div>
+
+  <!-- Logo area mimicking their circular logo -->
+  <div class="hero-logo-area">
+    <div class="hero-logo-circle">🍵</div>
+    <div class="hero-name">شـاي تـرحـال</div>
+    <div class="hero-tagline">كـوب يـأخذك لـبـعـيـد ...</div>
+  </div>
+
+  <!-- Next Argentina/Saudi match -->
+  <div class="hero-match">
+    <div class="hm-top">
+      <div class="hm-stage" id="hmStage">المباراة القادمة</div>
+      <div class="hm-live"><div class="hm-dot"></div>كأس العالم</div>
+    </div>
+    <div class="hm-teams">
+      <div class="hm-team away">
+        <div class="hm-flag" id="hmAway">🇿🇦</div>
+        <div class="hm-name" id="hmAwayNm">جنوب أفريقيا</div>
+      </div>
+      <div class="hm-mid">
+        <div class="hm-vs">ضد</div>
+        <div class="hm-time" id="hmTime">15:00</div>
+        <div class="hm-tz">توقيت جدة</div>
+      </div>
+      <div class="hm-team home">
+        <div class="hm-flag" id="hmHome">🇲🇽</div>
+        <div class="hm-name" id="hmHomeNm">المكسيك</div>
+      </div>
+    </div>
+    <div class="hm-date" id="hmDate">11 يونيو 2026</div>
+    <div class="cd">
+      <div class="cd-u"><div class="cd-bx"><div class="cd-n" id="cdD">00</div></div><div class="cd-l">يوم</div></div>
+      <div class="cd-sp">:</div>
+      <div class="cd-u"><div class="cd-bx"><div class="cd-n" id="cdH">00</div></div><div class="cd-l">ساعة</div></div>
+      <div class="cd-sp">:</div>
+      <div class="cd-u"><div class="cd-bx"><div class="cd-n" id="cdM">00</div></div><div class="cd-l">دقيقة</div></div>
+      <div class="cd-sp">:</div>
+      <div class="cd-u"><div class="cd-bx"><div class="cd-n" id="cdS">00</div></div><div class="cd-l">ثانية</div></div>
+    </div>
+  </div>
+
+  <div class="hlast">
+    <div class="hl-lbl">آخر مباراة</div>
+    <div class="hl-score">المغرب 🇲🇦 2 – 0 الكاميرون 🇨🇲</div>
+    <div class="hl-badge">فوز 🏆</div>
+  </div>
+</div>
+
+<!-- DEAL -->
+<div class="sh"><div class="sh-t">عرض <em>المباريات</em></div><div class="sh-line"></div></div>
+<div class="deal">
+  <div class="deal-ico">🍵</div>
+  <div class="deal-body">
+    <div class="deal-tag">عرض كأس العالم الخاص</div>
+    <div class="deal-txt">براد شاهي مسبق + أفضل جلسة للمشاهدة</div>
+    <div class="deal-sub">احجز مسبقاً وبراده جاهز عند وصولك 🌱</div>
+  </div>
+  <div class="deal-amt">احجز الآن</div>
+</div>
+
+<!-- STEP 1 — MATCH -->
+<div class="sh"><div class="sh-t">١ · اختر <em>مباراتك</em></div><div class="sh-line"></div></div>
+<div class="match-list" id="matchList"></div>
+
+<!-- STEP 2 — FORM -->
+<div class="sh"><div class="sh-t">٢ · <em>تفاصيل</em> الحجز</div><div class="sh-line"></div></div>
+<div class="form-card">
+  <div class="form-hdr">
+    <div class="form-hdr-t">احجز جلستك</div>
+    <div class="form-hdr-n">٢</div>
+  </div>
+  <div class="form-body">
+
+    <!-- SELECTED MATCH -->
+    <div class="f-row">
+      <label class="f-lbl">المباراة المختارة</label>
+      <div class="sel-box empty" id="selBox">
+        <span class="sel-empty">← اضغط على مباراة أعلاه لاختيارها</span>
+      </div>
+    </div>
+
+    <!-- SEAT TYPE -->
+    <div class="f-row">
+      <label class="f-lbl">نوع الجلسة</label>
+      <div class="seat-grid">
+        <div class="seat-opt active" id="seatIn" onclick="setSeat('indoor')">
+          <div class="so-icon">🛋️</div>
+          <div class="so-nm">داخلي</div>
+          <div class="so-ds">مكيّف · هادئ</div>
+        </div>
+        <div class="seat-opt" id="seatOut" onclick="setSeat('outdoor')">
+          <div class="so-icon">🌿</div>
+          <div class="so-nm">خارجي</div>
+          <div class="so-ds">هواء طلق · أجواء</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARTY & TIME -->
+    <div class="f-row-2">
+      <div>
+        <label class="f-lbl">عدد الأشخاص</label>
+        <select class="f-sel" id="partySize">
+          <option value="">اختر...</option>
+          <option>1–2</option>
+          <option>3–4</option>
+          <option>5–6</option>
+          <option>7–10</option>
+          <option>+10</option>
+        </select>
+      </div>
+      <div>
+        <label class="f-lbl">وقت الوصول</label>
+        <select class="f-sel" id="arrivalTime">
+          <option value="">اختر...</option>
+          <option>قبل ساعة</option>
+          <option>قبل 30 دقيقة</option>
+          <option>عند الانطلاق</option>
+          <option>أثناء المباراة</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- NAME -->
+    <div class="f-row">
+      <label class="f-lbl">اسمك</label>
+      <input class="f-inp" id="guestName" placeholder="اسمك الأول..." />
+    </div>
+
+    <!-- EXTRAS -->
+    <div class="f-row">
+      <label class="f-lbl">إضافات (اختياري)</label>
+      <div class="extras-list">
+        <div class="extra-opt" id="extBrad" onclick="toggleExt('brad')">
+          <div class="eo-icon">🫖</div>
+          <div class="eo-body">
+            <div class="eo-nm">براد شاهي مسبق</div>
+            <div class="eo-ds">نحضر البراد جاهزاً قبل وصولك</div>
+          </div>
+          <div class="eo-chk" id="extBradChk"></div>
+        </div>
+        <div class="extra-opt" id="extVIP" onclick="toggleExt('vip')">
+          <div class="eo-icon">⭐</div>
+          <div class="eo-body">
+            <div class="eo-nm">أفضل جلسة للمشاهدة</div>
+            <div class="eo-ds">قريب من الشاشة · أولوية الجلوس</div>
+          </div>
+          <div class="eo-chk" id="extVIPChk"></div>
+        </div>
+        <div class="extra-opt" id="extGroup" onclick="toggleExt('group')">
+          <div class="eo-icon">👥</div>
+          <div class="eo-body">
+            <div class="eo-nm">حجز جماعي كبير</div>
+            <div class="eo-ds">+8 أشخاص · منطقة خاصة</div>
+          </div>
+          <div class="eo-chk" id="extGroupChk"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="f-row">
+      <label class="f-lbl">ملاحظات (اختياري)</label>
+      <input class="f-inp" id="guestNotes" placeholder="خفيف؟ ثقيل؟ بدون سكر؟ طلبات خاصة..." />
+    </div>
+
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="sh"><div class="sh-t">كيف <em>يعمل</em></div><div class="sh-line"></div></div>
+<div class="how-card">
+  <div class="how-ttl">الحجز أسهل من كوب شاي 🍵</div>
+  <div class="how-step">
+    <div class="hs-n">١</div>
+    <div class="hs-b">
+      <div class="hs-t">اختر مباراتك</div>
+      <div class="hs-d">حدّد ليلة المباراة التي تريد حضورها</div>
+    </div>
+  </div>
+  <div class="how-step">
+    <div class="hs-n">٢</div>
+    <div class="hs-b">
+      <div class="hs-t">أدخل تفاصيلك</div>
+      <div class="hs-d">نوع الجلسة، عدد الأشخاص، اسمك</div>
+    </div>
+  </div>
+  <div class="how-step">
+    <div class="hs-n">٣</div>
+    <div class="hs-b">
+      <div class="hs-t">اضغط احجز عبر واتساب</div>
+      <div class="hs-d">رسالتك تُملأ تلقائياً ونرد في دقائق</div>
+    </div>
+  </div>
+  <div class="how-step">
+    <div class="hs-n">٤</div>
+    <div class="hs-b">
+      <div class="hs-t">تعال واستمتع ✅</div>
+      <div class="hs-d">جلستك جاهزة وبراد شاهي ينتظرك 🫖</div>
+    </div>
+  </div>
+</div>
+
+<!-- VENUE INFO -->
+<div class="sh"><div class="sh-t">وين <em>نحنا</em></div><div class="sh-line"></div></div>
+<div class="venue-card">
+  <div class="vr">
+    <div class="vr-icon">📍</div>
+    <div class="vr-b">
+      <div class="vr-lbl">الموقع</div>
+      <div class="vr-val">شوجاع ابن وهب · حي السلامة<br>جدة 23437 · مقابل دوار رامي</div>
+      <div class="vr-link" onclick="window.open('https://maps.google.com/?q=شاي+ترحال+جدة+حي+السلامة','_blank')">🗺️ الاتجاهات ←</div>
+    </div>
+  </div>
+  <div class="vr">
+    <div class="vr-icon">🕐</div>
+    <div class="vr-b">
+      <div class="vr-lbl">أوقات العمل</div>
+      <div class="vr-val">يومياً من 6:00 صباحاً حتى 2:00 بعد الظهر</div>
+    </div>
+  </div>
+  <div class="vr">
+    <div class="vr-icon">⭐</div>
+    <div class="vr-b">
+      <div class="vr-lbl">التقييم</div>
+      <div class="vr-val">4.7 نجوم · 349 تقييم على جوجل · Tea House</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-zone">
+  <button class="cta-wa" onclick="doReserve()">
+    💬 احجز جلستك عبر واتساب
+  </button>
+  <div class="cta-hint">يفتح واتساب · رسالتك جاهزة تلقائياً · مجاناً 🌱</div>
+</div>
+
+<div class="footer">
+  <div class="footer-name">شـاي تـرحـال 🌱</div>
+  <div class="footer-txt">
+    جدة · حي السلامة · المملكة العربية السعودية<br>
+    كوب يأخذك لبعيد · FIFA World Cup 2026™ ⚽
+  </div>
+  <div class="footer-brand">Powered by MatchOrder</div>
+</div>
+
+<script>
+const WA = "213667417254";
+
+const MATCHES = [
+  {date:"2026-06-11",time:"15:00",h:"المكسيك",a:"جنوب أفريقيا",hf:"🇲🇽",af:"🇿🇦",s:"مباراة الافتتاح",sa:false},
+  {date:"2026-06-15",time:"15:00",h:"السعودية",a:"TBD",hf:"🇸🇦",af:"⚽",s:"المجموعة أ",sa:true},
+  {date:"2026-06-16",time:"18:00",h:"المغرب",a:"TBD",hf:"🇲🇦",af:"⚽",s:"المجموعة هـ",sa:false},
+  {date:"2026-06-17",time:"21:00",h:"فرنسا",a:"TBD",hf:"🇫🇷",af:"⚽",s:"المجموعة ج",sa:false},
+  {date:"2026-06-19",time:"15:00",h:"السعودية",a:"TBD",hf:"🇸🇦",af:"⚽",s:"المجموعة أ",sa:true},
+  {date:"2026-06-19",time:"21:00",h:"الأرجنتين",a:"TBD",hf:"🇦🇷",af:"⚽",s:"المجموعة و",sa:false},
+  {date:"2026-07-04",time:"15:00",h:"TBD",a:"TBD",hf:"⚽",af:"⚽",s:"دور الـ16",sa:false},
+  {date:"2026-07-10",time:"15:00",h:"TBD",a:"TBD",hf:"⚽",af:"⚽",s:"ربع النهائي",sa:false},
+  {date:"2026-07-15",time:"15:00",h:"TBD",a:"TBD",hf:"⚽",af:"⚽",s:"نصف النهائي",sa:false},
+  {date:"2026-07-19",time:"15:00",h:"TBD",a:"TBD",hf:"🏆",af:"🏆",s:"النهائي الكبير",sa:false},
+];
+
+const TICKER = [
+  {date:"2026-06-11",time:"15:00",h:"المكسيك",a:"جنوب أفريقيا",hf:"🇲🇽",af:"🇿🇦"},
+  {date:"2026-06-15",time:"15:00",h:"السعودية",a:"TBD",hf:"🇸🇦",af:"⚽"},
+  {date:"2026-06-16",time:"18:00",h:"المغرب",a:"TBD",hf:"🇲🇦",af:"⚽"},
+  {date:"2026-07-19",time:"15:00",h:"TBD",a:"TBD",hf:"🏆",af:"🏆"},
+];
+
+var selIdx=null, seating="indoor", extras=[];
+
+function getNext(){
+  var now=new Date();
+  for(var i=0;i<TICKER.length;i++){
+    var m=TICKER[i];var dt=new Date(m.date+"T"+m.time+":00");
+    if(dt>now)return Object.assign({},m,{dt:dt});
+  }
+  return Object.assign({},TICKER[TICKER.length-1],{dt:new Date("2026-07-19T15:00:00")});
+}
+
+function init(){
+  startClock();
+  updateTicker();
+  startCD();
+  renderMatches();
+}
+
+function startClock(){
+  function tick(){
+    var now=new Date();
+    var h=String(now.getHours()).padStart(2,"0");
+    var m=String(now.getMinutes()).padStart(2,"0");
+    document.getElementById("clockTime").textContent=h+":"+m;
+  }
+  tick();setInterval(tick,1000);
+}
+
+function updateTicker(){
+  var m=getNext();
+  document.getElementById("hmHome").textContent=m.hf;
+  document.getElementById("hmAway").textContent=m.af;
+  document.getElementById("hmHomeNm").textContent=m.h;
+  document.getElementById("hmAwayNm").textContent=m.a;
+  document.getElementById("hmTime").textContent=m.time;
+  document.getElementById("hmStage").textContent=m.s||"المباراة القادمة";
+  var dt=new Date(m.date+"T12:00:00");
+  document.getElementById("hmDate").textContent=
+    dt.toLocaleDateString("ar-SA",{day:"numeric",month:"long",year:"numeric"});
+}
+
+function startCD(){
+  var m=getNext();
+  function tick(){
+    var now=new Date();var diff=Math.max(0,m.dt-now)/1000;
+    var d=Math.floor(diff/86400);diff%=86400;
+    var h=Math.floor(diff/3600);diff%=3600;
+    var mn=Math.floor(diff/60);var s=Math.floor(diff%60);
+    function p(n){return String(n).padStart(2,"0");}
+    document.getElementById("cdD").textContent=p(d);
+    document.getElementById("cdH").textContent=p(h);
+    document.getElementById("cdM").textContent=p(mn);
+    document.getElementById("cdS").textContent=p(s);
+  }
+  tick();setInterval(tick,1000);
+}
+
+function renderMatches(){
+  var today=new Date().toISOString().slice(0,10);
+  document.getElementById("matchList").innerHTML=MATCHES.map(function(m,i){
+    var isSel=selIdx===i;
+    var isToday=m.date===today;
+    var dt=new Date(m.date+"T12:00:00");
+    var ds=dt.toLocaleDateString("ar-SA",{month:"short",day:"numeric"});
+    return '<div class="match-item'+(isSel?" sel":"")+(m.sa?" sa":"")
+      +'" onclick="selectMatch('+i+')">'
+      +'<div class="mc-chk">✓</div>'
+      +'<div class="mc-flags">'+m.hf+'<span class="mc-vs-sm">ضد</span>'+m.af+'</div>'
+      +'<div class="mc-info">'
+        +'<div class="mc-teams-nm">'+m.h+' ضد '+m.a+'</div>'
+        +'<div class="mc-stage-lbl">'+m.s+(isToday?' · اليوم':'')+'</div>'
+        +(m.sa?'<div class="sa-badge">🇸🇦 مباراة السعودية</div>':'')
+      +'</div>'
+      +'<div class="mc-right">'
+        +'<div class="mc-time-v">'+m.time+'</div>'
+        +'<div class="mc-date-v">'+ds+'</div>'
+      +'</div>'
+    +'</div>';
+  }).join("");
+}
+
+function selectMatch(idx){
+  selIdx=idx;
+  var m=MATCHES[idx];
+  var dt=new Date(m.date+"T12:00:00");
+  var ds=dt.toLocaleDateString("ar-SA",{month:"long",day:"numeric"});
+  var box=document.getElementById("selBox");
+  box.classList.remove("empty");
+  box.innerHTML='<div class="sel-dot"></div><span class="sel-txt">✅ '+m.h+' ضد '+m.a+' · '+ds+'</span>';
+  renderMatches();
+  document.querySelector(".form-card").scrollIntoView({behavior:"smooth",block:"nearest"});
+  showToast("⚽ "+m.h+" ضد "+m.a);
+}
+
+function setSeat(t){
+  seating=t;
+  document.getElementById("seatIn").classList.toggle("active",t==="indoor");
+  document.getElementById("seatOut").classList.toggle("active",t==="outdoor");
+}
+
+function toggleExt(t){
+  var cap=t.charAt(0).toUpperCase()+t.slice(1);
+  var el=document.getElementById("ext"+cap);
+  var chk=document.getElementById("ext"+cap+"Chk");
+  var idx=extras.indexOf(t);
+  if(idx>-1){extras.splice(idx,1);el.classList.remove("active");if(chk)chk.textContent="";}
+  else{extras.push(t);el.classList.add("active");if(chk)chk.textContent="✓";}
+}
+
+function doReserve(){
+  var match=selIdx!==null?
+    MATCHES[selIdx].h+" ضد "+MATCHES[selIdx].a+" · "+
+    new Date(MATCHES[selIdx].date+"T12:00:00").toLocaleDateString("ar-SA",{month:"long",day:"numeric"})
+    :null;
+  var party=document.getElementById("partySize").value;
+  var arrival=document.getElementById("arrivalTime").value;
+  var name=document.getElementById("guestName").value.trim();
+  var notes=document.getElementById("guestNotes").value.trim();
+  var seatLbl=seating==="indoor"?"داخلي":"خارجي";
+  var extMap={"brad":"براد شاهي مسبق","vip":"أفضل جلسة للمشاهدة","group":"حجز جماعي"};
+  var extLabels=extras.map(function(e){return extMap[e]||e;});
+
+  if(!match){showToast("⚽ اختر مباراة أولاً");return;}
+  if(!party){showToast("👥 اختر عدد الأشخاص");return;}
+  if(!arrival){showToast("🕐 اختر وقت الوصول");return;}
+  if(!name){showToast("👤 أدخل اسمك");return;}
+
+  var msg="السلام عليكم شاي ترحال! 🌱⚽\n\n";
+  msg+="أريد حجز جلسة:\n\n";
+  msg+="📅 المباراة: "+match+"\n";
+  msg+="🪑 الجلسة: "+seatLbl+"\n";
+  msg+="👥 عدد الأشخاص: "+party+"\n";
+  msg+="🕐 وقت الوصول: "+arrival+"\n";
+  msg+="👤 الاسم: "+name;
+  if(extLabels.length)msg+="\n✨ الإضافات: "+extLabels.join("، ");
+  if(notes)msg+="\n📝 ملاحظات: "+notes;
+  msg+="\n\nشكراً جزيلاً 🌱🍵\n\n*Powered by MatchOrder*";
+
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+function showToast(msg){
+  var el=document.getElementById("toast");
+  el.textContent=msg;el.classList.add("on");
+  setTimeout(function(){el.classList.remove("on");},2000);
+}
+
+init();
+</script>
+</body>
+</html>
